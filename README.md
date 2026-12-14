@@ -2,7 +2,7 @@
 
 Repositório oficial do Trabalho de Conclusão de Curso (Artigo Científico) desenvolvido para a **Pós-Graduação em Ciência de Dados e Inteligência Artificial da PUCRS**.
 
-## 📌 Visão Geral do Projeto
+## Visão Geral do Projeto
 A retenção de clientes é um dos principais desafios estratégicos do comércio eletrônico moderno. Este projeto propõe e avalia um pipeline híbrido de Ciência de Dados que combina:
 1. **Segmentação Não Supervisionada (RFM + K-Means):** Identificação de perfis comportamentais de consumidores a partir de Recência, Frequência e Valor Monetário.
 2. **Predição Supervisionada de Churn:** Comparação entre um modelo de referência (*Regressão Logística*) e algoritmos baseados em árvores (*Random Forest*, *XGBoost* e *LightGBM*) em cenário de classes desbalanceadas (taxa base de churn de **8,94%**).
@@ -10,14 +10,14 @@ A retenção de clientes é um dos principais desafios estratégicos do comérci
 
 ---
 
-## 📊 Base de Dados
+## Base de Dados
 * **Origem:** *E-Commerce Customer Behavior & Sales (2020–2026)* — Kaggle (`customers.csv`).
 * **Volumetria:** 8.000 clientes únicos e 20 atributos originais (demográficos, transacionais, engajamento e fidelidade), enriquecidos com 4 variáveis engenheiradas (`taxa_devolucao`, `taxa_engajamento_review`, `tempo_cadastro_dias` e `frequencia_mensal`).
 * **Variável Alvo (`churned`):** Binária (`0` = Ativo [91,06%]; `1` = Churn [8,94%]).
 
 ---
 
-## 🔍 Principais Resultados
+## Principais Resultados
 
 ### 1. Segmentação RFM (K-Means, k = 4)
 
@@ -52,7 +52,7 @@ Os atributos com maior impacto médio absoluto (`|SHAP value|`) na predição de
 
 ---
 
-## 🚀 Como Reproduzir os Experimentos
+## Como Reproduzir os Experimentos
 
 1. Clone este repositório:
    ```bash
@@ -67,5 +67,5 @@ Os atributos com maior impacto médio absoluto (`|SHAP value|`) na predição de
 
 ---
 
-## 📄 Como Citar este Trabalho
+## Como Citar este Trabalho
 > jbeus01-gh. *Segmentação Comportamental RFM e Predição de Churn no Varejo Eletrônico: Uma Abordagem Híbrida com Aprendizado de Máquina Explicável*. Trabalho de Conclusão de Curso (Especialização em Ciência de Dados e Inteligência Artificial) – Pontifícia Universidade Católica do Rio Grande do Sul (PUCRS), Porto Alegre, 2026.
