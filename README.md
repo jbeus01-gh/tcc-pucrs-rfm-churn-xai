@@ -56,7 +56,7 @@ Os atributos com maior impacto médio absoluto (`|SHAP value|`) na predição de
 
 1. Clone este repositório:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/jbeus01-gh/tcc-pucrs-rfm-churn-xai.git
    cd tcc-pucrs-rfm-churn-xai
    ```
 2. Instale as dependências:
