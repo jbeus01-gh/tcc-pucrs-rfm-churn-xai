@@ -2,7 +2,7 @@
 
 Repositório do Trabalho de Conclusão de Curso (Artigo Científico) da Pós-Graduação em Ciência de Dados e Inteligência Artificial da PUCRS.
 
-> **Aviso importante.** A auditoria da base (Seção 4.1 do artigo e Seção 1 do notebook) indica que ela é **provavelmente sintética**: as tabelas `customers.csv` e `orders.csv` não são coerentes entre si, e o alvo `churned` está concentrado em clientes com mais de 180 dias sem compra (43,0% contra 7,2%). Os resultados são uma **demonstração metodológica** e não evidência sobre consumidores reais.
+Aviso importante. A auditoria da base (Seção 4.1 do artigo e Seção 1 do notebook) indica que ela é provavelmente sintética: as tabelas customers.csv e orders.csv não são coerentes entre si, e o alvo *churned* está concentrado em clientes com mais de 180 dias sem compra (43,0% contra 7,2%). Os resultados são uma demonstração metodológica e não evidência sobre consumidores reais.
 
 ---
 
@@ -11,24 +11,24 @@ Avalia, sob protocolo que evita vazamento de informação, se a segmentação RF
 
 Protocolo:
 1. Auditoria da base e da validade do alvo.
-2. Partição estratificada treino (80%) / teste (20%) **antes de qualquer ajuste** (semente 42).
-3. K-Means (RFM) ajustado **dentro do `Pipeline`**; k avaliado só no treino.
-4. Quatro modelos (Regressão Logística, Random Forest, XGBoost, LightGBM) por validação cruzada estratificada repetida (5×3) **só no treino**, com testes pareados de Nadeau–Bengio.
+2. Partição estratificada treino (80%) / teste (20%) antes de qualquer ajuste (semente 42).
+3. K-Means (RFM) ajustado dentro do Pipeline; k avaliado só no treino.
+4. Quatro modelos (Regressão Logística, Random Forest, XGBoost, LightGBM) por validação cruzada estratificada repetida (5×3) só no treino, com testes pareados de Nadeau–Bengio.
 5. Ablações do LightGBM (sem cluster, sem atributos derivados, sem recência).
 6. Avaliação única no teste independente, com IC 95% por *bootstrap* (1.000 reamostragens).
-7. SHAP (`TreeExplainer`) do LightGBM sobre o teste, em leitura associativa.
+7. SHAP (TreeExplainer) do LightGBM sobre o teste, em leitura associativa.
 
 ---
 
 #### Base de dados
-* Origem: *E-Commerce Customer Behavior & Sales (2020–2026)* — Kaggle (`customers.csv` e `orders.csv`, em `data/`).
-* `customers.csv`: 8.000 clientes, 20 colunas (incluindo identificador, data de cadastro e o alvo). `orders.csv`: 25.000 pedidos.
-* Alvo `churned`: 0 = ativo (7.285); 1 = evadido (715), taxa de 8,94%. A fonte não documenta a regra que o define.
-* Quatro atributos derivados: `taxa_devolucao`, `taxa_engajamento_review`, `tempo_cadastro_dias`, `frequencia_mensal`.
+* Origem: E-Commerce Customer Behavior & Sales (2020–2026) - Kaggle (customers.csv e orders.csv, em data/).
+* customers.csv: 8.000 clientes, 20 colunas (incluindo identificador, data de cadastro e o alvo). orders.csv: 25.000 pedidos.
+* Alvo *churned*: 0 = ativo (7.285); 1 = evadido (715), taxa de 8,94%. A fonte não documenta a regra que o define.
+* Quatro atributos derivados: taxa_devolucao, taxa_engajamento_review, tempo_cadastro_dias, frequencia_mensal.
 
 ---
 
-#### Principais resultados (valores gerados por `notebooks/tcc_rfm_churn_shap.ipynb`)
+#### Principais resultados (valores gerados por notebooks/tcc_rfm_churn_shap.ipynb)
 
 **1. Segmentação RFM (K-Means, k = 4; ajuste e perfil no treino, numeração por gasto médio)**
 
@@ -52,7 +52,7 @@ Silhueta: 0,354 (k=2), 0,342, 0,297 (k=4), 0,288, 0,279. A escolha de k = 4 é p
 
 LightGBM − XGBoost: Δ PR-AUC = 0,006 (p = 0,51), indistinguíveis. LightGBM − Regressão Logística: 0,053 (p = 0,014, não ajustado para comparações múltiplas).
 
-**3. Ablação do LightGBM (PR-AUC, CV 5×3):** completo 0,2686; sem segmento RFM 0,2681 (p = 0,94); sem atributos derivados 0,2674 (p = 0,90); sem recência 0,1714. **O segmento RFM e os atributos derivados não melhoram a predição nesta base.**
+**3. Ablação do LightGBM (PR-AUC, CV 5×3):** completo 0,2686; sem segmento RFM 0,2681 (p = 0,94); sem atributos derivados 0,2674 (p = 0,90); sem recência 0,1714. O segmento RFM e os atributos derivados não melhoram a predição nesta base.
 
 **4. Teste independente (n = 1.600; 143 evadidos; IC 95% bootstrap)**
 
@@ -65,8 +65,8 @@ LightGBM − XGBoost: Δ PR-AUC = 0,006 (p = 0,51), indistinguíveis. LightGBM �
 
 Os 10% de maior risco segundo o LightGBM capturam 41,3% dos evadidos do teste.
 
-**5. SHAP (LightGBM, teste; média do |SHAP| em log-odds)** — leitura associativa, não causal:
-`total_orders` (0,294), `days_since_last_purchase` (0,216), `taxa_engajamento_review` (0,131), `avg_order_value_usd` (0,126), `frequencia_mensal` (0,107). O indicador de cluster RFM mais importante ocupa a 31ª posição (0,011).
+**5. SHAP (LightGBM, teste; média do SHAP em log-odds)** - leitura associativa, não causal:
+total_orders (0,294), days_since_last_purchase (0,216), taxa_engajamento_review (0,131), avg_order_value_usd (0,126), frequencia_mensal (0,107). O indicador de cluster RFM mais importante ocupa a 31ª posição (0,011).
 
 ![Curvas de avaliação](figures/fig_curvas_avaliacao.png)
 ![SHAP summary](figures/fig_shap_summary.png)
@@ -83,9 +83,9 @@ Os 10% de maior risco segundo o LightGBM capturam 41,3% dos evadidos do teste.
    ```bash
    pip install -r requirements.txt
    ```
-3. Execute `notebooks/tcc_rfm_churn_shap.ipynb` (Jupyter ou Google Colab). O notebook localiza `data/` ou baixa os CSVs automaticamente e grava as figuras em `figures/`.
+3. Execute notebooks/tcc_rfm_churn_shap.ipynb (Jupyter ou Google Colab). O notebook localiza data/ ou baixa os CSVs automaticamente e grava as figuras em figures/.
 
-Todas as sementes estão fixadas (`SEED = 42`). Variações de ponto flutuante entre ambientes são possíveis na quarta casa decimal.
+Todas as sementes estão fixadas (SEED = 42). Variações de ponto flutuante entre ambientes são possíveis na quarta casa decimal.
 
 ---
 
@@ -101,4 +101,4 @@ requirements.txt
 Base provavelmente sintética e alvo sem definição documentada; dados transversais; hiperparâmetros fixos e limiar não otimizado; comparações múltiplas sem ajuste; estrutura de clusters fraca; SHAP afetada por colinearidade e sem valor causal.
 
 #### Como citar
-> MARTINS, Jorge Alberto Beus. Segmentação Comportamental RFM e Predição de Churn no Varejo Eletrônico com Aprendizado de Máquina Explicável. Trabalho de Conclusão de Curso (Pós-Graduação em Ciência de Dados e Inteligência Artificial) – Pontifícia Universidade Católica do Rio Grande do Sul, Porto Alegre, 2026.
+MARTINS, Jorge Alberto Beus. Segmentação Comportamental RFM e Predição de Churn no Varejo Eletrônico com Aprendizado de Máquina Explicável. Trabalho de Conclusão de Curso (Pós-Graduação em Ciência de Dados e Inteligência Artificial) – Pontifícia Universidade Católica do Rio Grande do Sul, Porto Alegre, 2026.
