@@ -90,11 +90,12 @@ Todas as sementes estão fixadas (`SEED = 42`). Variações de ponto flutuante e
 ---
 
 #### Estrutura
-
-data/ customers.csv, orders.csv
-figures/ fig_churn_recencia, fig_cotovelo_silhueta, fig_curvas_avaliacao, fig_shap_summary, fig_shap_bar
-notebooks/ tcc_rfm_churn_shap.ipynb
+```
+data/        customers.csv, orders.csv
+figures/     fig_churn_recencia, fig_cotovelo_silhueta, fig_curvas_avaliacao, fig_shap_summary, fig_shap_bar
+notebooks/   tcc_rfm_churn_shap.ipynb
 requirements.txt
+```
 
 #### Limitações
 Base provavelmente sintética e alvo sem definição documentada; dados transversais; hiperparâmetros fixos e limiar não otimizado; comparações múltiplas sem ajuste; estrutura de clusters fraca; SHAP afetada por colinearidade e sem valor causal.
