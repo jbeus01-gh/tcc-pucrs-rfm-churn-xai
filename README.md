@@ -18,6 +18,8 @@ Protocolo:
 6. Avaliação única no teste independente, com IC 95% por *bootstrap* (1.000 reamostragens).
 7. SHAP (TreeExplainer) do LightGBM sobre o teste, em leitura associativa.
 
+Sobre o item 2. Partição estratificada dos dados: a base original de 8.000 clientes é dividida inicialmente em 80% para treinamento (6.400 registros) e 20% para teste independente (1.600 registros), utilizando train_test_split, com stratify=y e random_state=42. A estratificação preserva a proporção entre clientes ativos e evadidos (8,94% de churn) em ambos os conjuntos. Essa divisão ocorre antes de qualquer ajuste de transformação, segmentação ou modelo, garantindo que o conjunto de teste permaneça isolado durante o desenvolvimento e a seleção dos modelos. Todos os parâmetros aprendidos são estimados exclusivamente com os dados de treinamento, e o conjunto de teste é utilizado uma única vez na avaliação final.
+
 ---
 
 #### Base de dados
