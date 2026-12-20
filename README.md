@@ -12,13 +12,12 @@ Avalia, sob protocolo que evita vazamento de informação, se a segmentação RF
 Protocolo:
 1. Auditoria da base e da validade do alvo.
 2. Partição estratificada treino (80%) / teste (20%) antes de qualquer ajuste (semente 42).
+   - Detalhe: a base de 8.000 clientes é dividida em 6.400 (treino) e 1.600 (teste) com train_test_split, stratify=y e random_state=42, preservando a taxa de churn de 8,94% nos dois conjuntos. Todos os parâmetros aprendidos são estimados só no treino, e o teste é usado uma única vez na avaliação final.
 3. K-Means (RFM) ajustado dentro do Pipeline; k avaliado só no treino.
 4. Quatro modelos (Regressão Logística, Random Forest, XGBoost, LightGBM) por validação cruzada estratificada repetida (5×3) só no treino, com testes pareados de Nadeau–Bengio.
 5. Ablações do LightGBM (sem cluster, sem atributos derivados, sem recência).
 6. Avaliação única no teste independente, com IC 95% por *bootstrap* (1.000 reamostragens).
 7. SHAP (TreeExplainer) do LightGBM sobre o teste, em leitura associativa.
-
-Sobre o item 2. Partição estratificada dos dados: a base original de 8.000 clientes é dividida inicialmente em 80% para treinamento (6.400 registros) e 20% para teste independente (1.600 registros), utilizando train_test_split, com stratify=y e random_state=42. A estratificação preserva a proporção entre clientes ativos e evadidos (8,94% de churn) em ambos os conjuntos. Essa divisão ocorre antes de qualquer ajuste de transformação, segmentação ou modelo, garantindo que o conjunto de teste permaneça isolado durante o desenvolvimento e a seleção dos modelos. Todos os parâmetros aprendidos são estimados exclusivamente com os dados de treinamento, e o conjunto de teste é utilizado uma única vez na avaliação final.
 
 ---
 
@@ -67,7 +66,7 @@ LightGBM − XGBoost: Δ PR-AUC = 0,006 (p = 0,51), indistinguíveis. LightGBM �
 
 Os 10% de maior risco segundo o LightGBM capturam 41,3% dos evadidos do teste.
 
-**5. SHAP (LightGBM, teste; média do SHAP em log-odds)** - leitura associativa, não causal:
+**5. SHAP (LightGBM, teste; média do valor absoluto do SHAP em log-odds)** - leitura associativa, não causal:
 total_orders (0,294), days_since_last_purchase (0,216), taxa_engajamento_review (0,131), avg_order_value_usd (0,126), frequencia_mensal (0,107). O indicador de cluster RFM mais importante ocupa a 31ª posição (0,011).
 
 ![Curvas de avaliação](figures/fig_curvas_avaliacao.png)
